@@ -36,7 +36,7 @@ p { margin:0 0 12px; max-width:60ch; }
 #now { background:var(--deep); color:#e8e4d6; padding:12px 16px; margin:18px 0; border-radius:4px; font-variant-numeric:tabular-nums; }
 #now b { color:var(--gold); }
 #state { min-height:3.1em; }
-#hex { font:12.5px/1.35 ui-monospace,Menlo,Consolas,monospace; color:#e8e4d6aa; word-break:break-all; margin-top:6px; min-height:9.5em; }
+#hex { font:12.5px/1.35 ui-monospace,Menlo,Consolas,monospace; color:#e8e4d6aa; overflow-wrap:normal; margin-top:6px; min-height:9.5em; }
 #hex i { font-style:normal; color:var(--gold); }
 h2 { font-size:19px; margin:24px 0 8px; }
 #marks { display:flex; flex-wrap:wrap; gap:8px; margin:0 0 12px; }
@@ -185,7 +185,7 @@ function copper(col) {
       for (const f of gerber.flash) { c.fillStyle = f.round ? '#27323a' : '#d8a545'; if (f.round) { c.beginPath(); c.arc(px(f.x), py(f.y), f.w / 2, 0, 7); c.fill(); } else c.fillRect(px(f.x) - f.w / 2, py(f.y) - f.h / 2, f.w, f.h); }
       c.fillStyle = '#e9e6da'; c.font = '600 1.35px ui-monospace,Menlo,monospace'; c.textAlign = 'center';
       for (let g = 0; g < 3; g++) for (let i = 0; i < 80; i++) { let v = 0; for (let b = 0; b < 8; b++) v |= card.card[(g * 8 + b) * 80 + i] << (7 - b); c.fillText(v.toString(16).toUpperCase().padStart(2, '0'), 6.3754 + i * card.pitch, 9.45 + 22 * g); }
-      c.textAlign = 'left'; c.font = '700 2.7px system-ui,sans-serif'; c.fillText('RETRO COPPER 240', 13, 4.9); c.font = '500 1.75px system-ui,sans-serif'; c.fillText('1 square = 1 bit, 1 column = 1 byte, highest bit on top', 42, 4.8);
+      c.textAlign = 'left'; c.font = '700 2.7px system-ui,sans-serif'; const t0 = 'RETRO COPPER 240'; c.fillText(t0, 13, 4.9); const x0 = 13 + c.measureText(t0).width + 2.5; c.font = '500 1.75px system-ui,sans-serif'; c.fillText('1 square = 1 bit, 1 column = 1 byte, highest bit on top', x0, 4.8);
       CUTS.forEach((q, i) => { const n = at(q), [x, y] = spot(n); c.strokeStyle = '#e9e6da'; c.lineWidth = .18; c.strokeRect(x - .95, y - .28, 1.9, 2.6); });
     }
   }
