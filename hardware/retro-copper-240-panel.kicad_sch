@@ -1,0 +1,1436 @@
+(kicad_sch
+  (version 20230121)
+  (generator eeschema)
+  (uuid "a52ed9a7-7891-4a22-9583-9aff7a86f22d")
+  (paper "A4")
+  (title_block
+    (title "RETRO COPPER 240 - Panel")
+    (date "2026-12-28")
+    (rev "0.1")
+    (company "haruka_apps")
+    (comment 1 "Not built, not tested")
+    (comment 2 "License: MIT (c) 2026 haruka_apps"))
+  (lib_symbols
+    (symbol "CopperParts:SW_Push"
+      (pin_numbers hide)
+      (pin_names
+        (offset 1.016) hide)
+      (in_bom yes)
+      (on_board yes)
+      (property "Reference" "SW"
+        (at 1.27 2.54 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (justify left)))
+      (property "Value" "SW_Push"
+        (at 0 -1.524 0)
+        (effects
+          (font
+            (size 1.27 1.27))))
+      (property "Footprint" ""
+        (at 0 5.08 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (property "Datasheet" "~"
+        (at 0 5.08 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (property "ki_keywords" "switch normally-open pushbutton push-button"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (property "ki_description" "Push button switch, generic, two pins"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (symbol "SW_Push_0_1"
+        (circle
+          (center -2.032 0)
+          (radius 0.508)
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type none)))
+        (polyline
+          (pts
+            (xy 0 1.27)
+            (xy 0 3.048))
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type none)))
+        (polyline
+          (pts
+            (xy 2.54 1.27)
+            (xy -2.54 1.27))
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type none)))
+        (circle
+          (center 2.032 0)
+          (radius 0.508)
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type none)))
+        (pin passive line
+          (at -5.08 0 0)
+          (length 2.54)
+          (name "1"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "1"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin passive line
+          (at 5.08 0 180)
+          (length 2.54)
+          (name "2"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "2"
+            (effects
+              (font
+                (size 1.27 1.27)))))))
+    (symbol "power:GND"
+      (power)
+      (pin_names
+        (offset 0))
+      (in_bom yes)
+      (on_board yes)
+      (property "Reference" "#PWR"
+        (at 0 -6.35 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (property "Value" "GND"
+        (at 0 -3.81 0)
+        (effects
+          (font
+            (size 1.27 1.27))))
+      (property "Footprint" ""
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (property "Datasheet" ""
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (property "ki_keywords" "global power"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (property "ki_description" "Power symbol creates a global label with name \"GND\" , ground"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (symbol "GND_0_1"
+        (polyline
+          (pts
+            (xy 0 0)
+            (xy 0 -1.27)
+            (xy 1.27 -1.27)
+            (xy 0 -2.54)
+            (xy -1.27 -1.27)
+            (xy 0 -1.27))
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type none))))
+      (symbol "GND_1_1"
+        (pin power_in line
+          (at 0 0 270)
+          (length 0) hide
+          (name "GND"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "1"
+            (effects
+              (font
+                (size 1.27 1.27)))))))
+    (symbol "CopperParts:R"
+      (pin_numbers hide)
+      (pin_names
+        (offset 0))
+      (in_bom yes)
+      (on_board yes)
+      (property "Reference" "R"
+        (at 2.032 0 90)
+        (effects
+          (font
+            (size 1.27 1.27))))
+      (property "Value" "R"
+        (at 0 0 90)
+        (effects
+          (font
+            (size 1.27 1.27))))
+      (property "Footprint" ""
+        (at -1.778 0 90)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (property "Datasheet" "~"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (property "ki_keywords" "R res resistor"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (property "ki_description" "Resistor"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (property "ki_fp_filters" "R_*"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (symbol "R_0_1"
+        (rectangle
+          (start -1.016 -2.54)
+          (end 1.016 2.54)
+          (stroke
+            (width 0.254)
+            (type default))
+          (fill
+            (type none))))
+      (symbol "R_1_1"
+        (pin passive line
+          (at 0 3.81 270)
+          (length 1.27)
+          (name "~"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "1"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin passive line
+          (at 0 -3.81 90)
+          (length 1.27)
+          (name "~"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "2"
+            (effects
+              (font
+                (size 1.27 1.27)))))))
+    (symbol "CopperParts:Buzzer"
+      (pin_names
+        (offset 0.0254) hide)
+      (in_bom yes)
+      (on_board yes)
+      (property "Reference" "BZ"
+        (at 3.81 1.27 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (justify left)))
+      (property "Value" "Buzzer"
+        (at 3.81 -1.27 0)
+        (effects
+          (font
+            (size 1.27 1.27))
+          (justify left)))
+      (property "Footprint" ""
+        (at -0.635 2.54 90)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (property "Datasheet" "~"
+        (at -0.635 2.54 90)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (property "ki_keywords" "quartz resonator ceramic"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (property "ki_description" "Buzzer, polarized"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (property "ki_fp_filters" "*Buzzer*"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (symbol "Buzzer_0_1"
+        (arc
+          (start 0 -3.175)
+          (mid 3.1612 0)
+          (end 0 3.175)
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type none)))
+        (polyline
+          (pts
+            (xy -1.651 1.905)
+            (xy -1.143 1.905))
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type none)))
+        (polyline
+          (pts
+            (xy -1.397 2.159)
+            (xy -1.397 1.651))
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type none)))
+        (polyline
+          (pts
+            (xy 0 3.175)
+            (xy 0 -3.175))
+          (stroke
+            (width 0)
+            (type default))
+          (fill
+            (type none))))
+      (symbol "Buzzer_1_1"
+        (pin passive line
+          (at -2.54 2.54 0)
+          (length 2.54)
+          (name "+"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "1"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin passive line
+          (at -2.54 -2.54 0)
+          (length 2.54)
+          (name "-"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "2"
+            (effects
+              (font
+                (size 1.27 1.27)))))))
+    (symbol "CopperParts:MountingHole"
+      (pin_names
+        (offset 1.016))
+      (in_bom yes)
+      (on_board yes)
+      (property "Reference" "H"
+        (at 0 5.08 0)
+        (effects
+          (font
+            (size 1.27 1.27))))
+      (property "Value" "MountingHole"
+        (at 0 3.175 0)
+        (effects
+          (font
+            (size 1.27 1.27))))
+      (property "Footprint" ""
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (property "Datasheet" "~"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (property "ki_keywords" "mounting hole"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (property "ki_description" "Mounting Hole without connection"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (property "ki_fp_filters" "MountingHole*"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (symbol "MountingHole_0_1"
+        (circle
+          (center 0 0)
+          (radius 1.27)
+          (stroke
+            (width 1.27)
+            (type default))
+          (fill
+            (type none))))))
+  (text "LEFT, RIGHT, START: pressed = low"
+    (at 24.86 35.48 0)
+    (effects
+      (font
+        (size 1.6 1.6) bold)
+      (justify left bottom))
+    (uuid "038a8586-6a8b-4a66-8698-206c0417bd28"))
+  (polyline
+    (pts
+      (xy 22.86 30.48)
+      (xy 217.436 30.48)
+      (xy 217.436 82.7)
+      (xy 22.86 82.7)
+      (xy 22.86 30.48))
+    (stroke
+      (width 0.15)
+      (type dash))
+    (uuid "5d096b10-f3d6-4018-b9f4-eddf35da18d8"))
+  (text "Piezo sounder, driven from both ends"
+    (at 24.86 91.7 0)
+    (effects
+      (font
+        (size 1.6 1.6) bold)
+      (justify left bottom))
+    (uuid "0f45d164-d8b7-4b67-84cc-3237ed45063d"))
+  (polyline
+    (pts
+      (xy 22.86 86.7)
+      (xy 107.764 86.7)
+      (xy 107.764 136.32)
+      (xy 22.86 136.32)
+      (xy 22.86 86.7))
+    (stroke
+      (width 0.15)
+      (type dash))
+    (uuid "5ba3df5f-de25-47b7-90ae-2ef70112f7b0"))
+  (text "Holes for M2.5 screws. The squares on the back must not lie on metal"
+    (at 24.86 145.32 0)
+    (effects
+      (font
+        (size 1.6 1.6) bold)
+      (justify left bottom))
+    (uuid "fc9e5190-2cde-4598-9738-5e470c5de1fb"))
+  (polyline
+    (pts
+      (xy 22.86 140.32)
+      (xy 149.86 140.32)
+      (xy 149.86 166.4)
+      (xy 22.86 166.4)
+      (xy 22.86 140.32))
+    (stroke
+      (width 0.15)
+      (type dash))
+    (uuid "6059c5a0-8088-400c-89ba-487dea54c950"))
+  (symbol
+    (lib_id "CopperParts:SW_Push")
+    (at 50.8 55.88 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "1352cca2-ef04-4a52-b213-3a9f6195dd82")
+    (property "Reference" "SW1"
+      (at 48.26 49.232 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left)))
+    (property "Value" "LEFT"
+      (at 48.26 60.48 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left)))
+    (property "Footprint" "CopperParts:SW_PTS645Sx43SMTR92"
+      (at 50.8 55.88 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" "~"
+      (at 50.8 55.88 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "MPN" "PTS645SL43SMTR92 LFS"
+      (at 50.8 55.88 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "1"
+      (uuid "47d3246a-937e-4cda-b48a-7de56116cf20"))
+    (pin "2"
+      (uuid "8a1d4773-9afe-4f81-b215-0bb0c59759aa"))
+    (instances
+      (project "retro-copper-240"
+        (path "/9cecdeee-a156-4927-9ff6-3c0179e58218/6aaf1061-dc80-472e-946e-902c25be0914"
+          (reference "SW1")
+          (unit 1)))))
+  (wire
+    (pts
+      (xy 45.72 55.88)
+      (xy 43.18 55.88))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "34cca789-7422-4b5a-8b29-4cd3bcb4f3ba"))
+  (global_label "BTN_LEFT"
+    (shape bidirectional)
+    (at 43.18 55.88 180)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right))
+    (uuid "7b834b30-d0cc-4167-bcb0-835366ec55dc")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 43.18 55.88 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify right) hide)))
+  (wire
+    (pts
+      (xy 55.88 55.88)
+      (xy 58.42 55.88))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "0fc52c95-c73b-42f2-b4fc-c8208abb02bd"))
+  (symbol
+    (lib_id "power:GND")
+    (at 58.42 55.88 90)
+    (unit 1)
+    (in_bom no)
+    (on_board no)
+    (dnp no)
+    (uuid "a27eeb38-9055-4085-be6c-4d848719177b")
+    (property "Reference" "#PWR_PANEL_01"
+      (at 58.42 61.88 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Value" "GND"
+      (at 58.42 59.68 0)
+      (effects
+        (font
+          (size 1 1)) hide))
+    (property "Footprint" ""
+      (at 58.42 55.88 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" ""
+      (at 58.42 55.88 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "1"
+      (uuid "4b803edd-a236-447c-9dc9-69e0616522ff"))
+    (instances
+      (project "retro-copper-240"
+        (path "/9cecdeee-a156-4927-9ff6-3c0179e58218/6aaf1061-dc80-472e-946e-902c25be0914"
+          (reference "#PWR_PANEL_01")
+          (unit 1)))))
+  (symbol
+    (lib_id "CopperParts:SW_Push")
+    (at 95.25 55.88 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "b5cc48d4-5fd2-4f36-bd91-19e3f0b53029")
+    (property "Reference" "SW2"
+      (at 92.71 49.232 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left)))
+    (property "Value" "RIGHT"
+      (at 92.71 60.48 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left)))
+    (property "Footprint" "CopperParts:SW_PTS645Sx43SMTR92"
+      (at 95.25 55.88 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" "~"
+      (at 95.25 55.88 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "MPN" "PTS645SL43SMTR92 LFS"
+      (at 95.25 55.88 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "1"
+      (uuid "9c5fbf6d-4aec-4b52-b350-f5472dce7e4e"))
+    (pin "2"
+      (uuid "1e20e255-069c-48a0-94c9-aaddda936472"))
+    (instances
+      (project "retro-copper-240"
+        (path "/9cecdeee-a156-4927-9ff6-3c0179e58218/6aaf1061-dc80-472e-946e-902c25be0914"
+          (reference "SW2")
+          (unit 1)))))
+  (wire
+    (pts
+      (xy 90.17 55.88)
+      (xy 87.63 55.88))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "d80edce2-a630-47f1-af0f-81aea8e25d9b"))
+  (global_label "BTN_RIGHT"
+    (shape bidirectional)
+    (at 87.63 55.88 180)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right))
+    (uuid "bf97e5ac-b07b-40c2-bd91-6d9107bc78e0")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 87.63 55.88 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify right) hide)))
+  (wire
+    (pts
+      (xy 100.33 55.88)
+      (xy 102.87 55.88))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "e839f92c-8f37-4c5e-a462-d5b8d1a9653c"))
+  (symbol
+    (lib_id "power:GND")
+    (at 102.87 55.88 90)
+    (unit 1)
+    (in_bom no)
+    (on_board no)
+    (dnp no)
+    (uuid "a48c18b8-e8e1-4209-9171-555ae8970316")
+    (property "Reference" "#PWR_PANEL_02"
+      (at 102.87 61.88 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Value" "GND"
+      (at 102.87 59.68 0)
+      (effects
+        (font
+          (size 1 1)) hide))
+    (property "Footprint" ""
+      (at 102.87 55.88 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" ""
+      (at 102.87 55.88 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "1"
+      (uuid "9f2d5eff-154f-40a0-8a9f-962da01e23c7"))
+    (instances
+      (project "retro-copper-240"
+        (path "/9cecdeee-a156-4927-9ff6-3c0179e58218/6aaf1061-dc80-472e-946e-902c25be0914"
+          (reference "#PWR_PANEL_02")
+          (unit 1)))))
+  (symbol
+    (lib_id "CopperParts:SW_Push")
+    (at 140.97 55.88 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "78794204-76f2-4272-9bbb-a1679847acdf")
+    (property "Reference" "SW3"
+      (at 138.43 49.232 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left)))
+    (property "Value" "START"
+      (at 138.43 60.48 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left)))
+    (property "Footprint" "CopperParts:SW_PTS645Sx43SMTR92"
+      (at 140.97 55.88 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" "~"
+      (at 140.97 55.88 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "MPN" "PTS645SL43SMTR92 LFS"
+      (at 140.97 55.88 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "1"
+      (uuid "83fb2173-e340-417a-8827-a9a7566aa4d6"))
+    (pin "2"
+      (uuid "3c11dd73-dfa6-434f-90b9-461b08e593fb"))
+    (instances
+      (project "retro-copper-240"
+        (path "/9cecdeee-a156-4927-9ff6-3c0179e58218/6aaf1061-dc80-472e-946e-902c25be0914"
+          (reference "SW3")
+          (unit 1)))))
+  (wire
+    (pts
+      (xy 135.89 55.88)
+      (xy 133.35 55.88))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "eec77530-19a9-47af-94b7-41fd99f2e730"))
+  (global_label "BTN_START"
+    (shape bidirectional)
+    (at 133.35 55.88 180)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right))
+    (uuid "dea2181d-a715-4059-b795-75ae0f2ab5c1")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 133.35 55.88 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify right) hide)))
+  (wire
+    (pts
+      (xy 146.05 55.88)
+      (xy 148.59 55.88))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "c3a6e0dc-a147-450d-afb4-6e2a22df1496"))
+  (symbol
+    (lib_id "power:GND")
+    (at 148.59 55.88 90)
+    (unit 1)
+    (in_bom no)
+    (on_board no)
+    (dnp no)
+    (uuid "8e026799-e05c-4611-a573-ef054cf93b2c")
+    (property "Reference" "#PWR_PANEL_03"
+      (at 148.59 61.88 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Value" "GND"
+      (at 148.59 59.68 0)
+      (effects
+        (font
+          (size 1 1)) hide))
+    (property "Footprint" ""
+      (at 148.59 55.88 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" ""
+      (at 148.59 55.88 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "1"
+      (uuid "9d71b9a0-2c9a-4043-b0f0-daa4a55df84a"))
+    (instances
+      (project "retro-copper-240"
+        (path "/9cecdeee-a156-4927-9ff6-3c0179e58218/6aaf1061-dc80-472e-946e-902c25be0914"
+          (reference "#PWR_PANEL_03")
+          (unit 1)))))
+  (symbol
+    (lib_id "CopperParts:R")
+    (at 166.37 55.88 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "acf51848-66d1-4817-a1fe-ed330a555f4f")
+    (property "Reference" "R114"
+      (at 168.656 50.8 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left)))
+    (property "Value" "10k"
+      (at 168.656 62.23 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left)))
+    (property "Footprint" "CopperParts:R_0603_1608Metric"
+      (at 166.37 55.88 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" "~"
+      (at 166.37 55.88 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "MPN" "RC0603FR-0710KL"
+      (at 166.37 55.88 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "1"
+      (uuid "489ba702-2ac2-49d8-a57f-4b448b576bc4"))
+    (pin "2"
+      (uuid "9dbcf4bf-ba1e-4a93-8e15-6389436ebe6e"))
+    (instances
+      (project "retro-copper-240"
+        (path "/9cecdeee-a156-4927-9ff6-3c0179e58218/6aaf1061-dc80-472e-946e-902c25be0914"
+          (reference "R114")
+          (unit 1)))))
+  (wire
+    (pts
+      (xy 166.37 52.07)
+      (xy 166.37 49.53))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "ee414ef8-52f2-43d2-8607-30804cf1096d"))
+  (global_label "3V3"
+    (shape bidirectional)
+    (at 166.37 49.53 90)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left))
+    (uuid "6430857a-0825-4553-8add-3bd531c2ce63")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 166.37 49.53 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left) hide)))
+  (wire
+    (pts
+      (xy 166.37 59.69)
+      (xy 166.37 62.23))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "7abc9c8b-a1dd-4893-a529-877a6f82e20f"))
+  (global_label "BTN_LEFT"
+    (shape bidirectional)
+    (at 166.37 62.23 270)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right))
+    (uuid "1764c679-e490-4c98-a221-ba7944bb8aef")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 166.37 62.23 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify right) hide)))
+  (symbol
+    (lib_id "CopperParts:R")
+    (at 185.42 55.88 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "676cf286-e3a4-4547-923b-17e47de3c441")
+    (property "Reference" "R115"
+      (at 187.706 50.8 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left)))
+    (property "Value" "10k"
+      (at 187.706 62.23 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left)))
+    (property "Footprint" "CopperParts:R_0603_1608Metric"
+      (at 185.42 55.88 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" "~"
+      (at 185.42 55.88 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "MPN" "RC0603FR-0710KL"
+      (at 185.42 55.88 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "1"
+      (uuid "b89956dd-69a9-40b9-b612-60f71d5eab8e"))
+    (pin "2"
+      (uuid "04ef904f-9d12-48f5-84a1-78a3a664a211"))
+    (instances
+      (project "retro-copper-240"
+        (path "/9cecdeee-a156-4927-9ff6-3c0179e58218/6aaf1061-dc80-472e-946e-902c25be0914"
+          (reference "R115")
+          (unit 1)))))
+  (wire
+    (pts
+      (xy 185.42 52.07)
+      (xy 185.42 49.53))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "3fd276e6-dd6d-4d26-ae35-990d3065976b"))
+  (global_label "3V3"
+    (shape bidirectional)
+    (at 185.42 49.53 90)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left))
+    (uuid "82394ae7-990f-47b8-836d-a2004e14a709")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 185.42 49.53 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left) hide)))
+  (wire
+    (pts
+      (xy 185.42 59.69)
+      (xy 185.42 62.23))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "c96834f9-279b-4a96-a9f4-e22c5abf7d9f"))
+  (global_label "BTN_RIGHT"
+    (shape bidirectional)
+    (at 185.42 62.23 270)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right))
+    (uuid "0cd3eb6f-1fb6-4fcb-a7e9-ac9735f4edd0")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 185.42 62.23 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify right) hide)))
+  (symbol
+    (lib_id "CopperParts:R")
+    (at 203.2 55.88 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "e191d7df-5dda-4768-9e57-f3264afd7027")
+    (property "Reference" "R116"
+      (at 205.486 50.8 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left)))
+    (property "Value" "10k"
+      (at 205.486 62.23 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left)))
+    (property "Footprint" "CopperParts:R_0603_1608Metric"
+      (at 203.2 55.88 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" "~"
+      (at 203.2 55.88 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "MPN" "RC0603FR-0710KL"
+      (at 203.2 55.88 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "1"
+      (uuid "8a9f05d1-10da-4bff-a255-bbb5d9e0912d"))
+    (pin "2"
+      (uuid "794685cc-4ba2-4b2a-83dc-458a67546670"))
+    (instances
+      (project "retro-copper-240"
+        (path "/9cecdeee-a156-4927-9ff6-3c0179e58218/6aaf1061-dc80-472e-946e-902c25be0914"
+          (reference "R116")
+          (unit 1)))))
+  (wire
+    (pts
+      (xy 203.2 52.07)
+      (xy 203.2 49.53))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "8cc73df6-e1aa-463c-969b-3c8a779467c7"))
+  (global_label "3V3"
+    (shape bidirectional)
+    (at 203.2 49.53 90)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left))
+    (uuid "9aad176d-895f-4b42-b3b6-024db5536eba")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 203.2 49.53 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left) hide)))
+  (wire
+    (pts
+      (xy 203.2 59.69)
+      (xy 203.2 62.23))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "6a5491f5-e578-48fc-b873-0d71c6113e72"))
+  (global_label "BTN_START"
+    (shape bidirectional)
+    (at 203.2 62.23 270)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right))
+    (uuid "9c52c133-df2f-4754-856a-e3ae1d65cc4b")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 203.2 62.23 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify right) hide)))
+  (symbol
+    (lib_id "CopperParts:Buzzer")
+    (at 44.45 114.3 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "0996002e-e146-4598-9ad2-f33609d2c1c1")
+    (property "Reference" "BZ1"
+      (at 45.72 109.855 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left)))
+    (property "Value" "CPT-9019S-SMT-TR"
+      (at 45.72 120.015 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left)))
+    (property "Footprint" "CopperParts:Buzzer_CUI_CPT-9019S-SMT"
+      (at 44.45 114.3 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" "~"
+      (at 44.45 114.3 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "MPN" "CPT-9019S-SMT-TR"
+      (at 44.45 114.3 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "1"
+      (uuid "a629308e-5478-45b7-81ba-d8ae0554d002"))
+    (pin "2"
+      (uuid "421c276f-2013-4345-b9cf-ab9b81053191"))
+    (instances
+      (project "retro-copper-240"
+        (path "/9cecdeee-a156-4927-9ff6-3c0179e58218/6aaf1061-dc80-472e-946e-902c25be0914"
+          (reference "BZ1")
+          (unit 1)))))
+  (wire
+    (pts
+      (xy 41.91 111.76)
+      (xy 39.37 111.76))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "601f38b0-e834-4ee9-bb7b-ef06b71c4ee0"))
+  (label "BUZ_P"
+    (at 39.37 111.76 180)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right bottom))
+    (uuid "0c32fa3d-e913-4c4b-aaf0-8fa434df1cd8"))
+  (wire
+    (pts
+      (xy 41.91 116.84)
+      (xy 39.37 116.84))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "39b584b8-841c-4682-89ac-a47c451bb75d"))
+  (label "BUZ_N"
+    (at 39.37 116.84 180)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right bottom))
+    (uuid "ea8c3bf7-d681-4104-803e-84dee8ead515"))
+  (symbol
+    (lib_id "CopperParts:R")
+    (at 74.93 115.57 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "8dbcc142-0613-4d3d-8d89-bf1b2ec2b536")
+    (property "Reference" "R117"
+      (at 77.216 110.49 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left)))
+    (property "Value" "220R"
+      (at 77.216 121.92 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left)))
+    (property "Footprint" "CopperParts:R_0603_1608Metric"
+      (at 74.93 115.57 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" "~"
+      (at 74.93 115.57 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "MPN" "RC0603FR-07220RL"
+      (at 74.93 115.57 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "1"
+      (uuid "3b65f2ec-675b-4bb9-8e0c-489ad941876b"))
+    (pin "2"
+      (uuid "17b46148-ea1c-41da-9082-8853d84374e0"))
+    (instances
+      (project "retro-copper-240"
+        (path "/9cecdeee-a156-4927-9ff6-3c0179e58218/6aaf1061-dc80-472e-946e-902c25be0914"
+          (reference "R117")
+          (unit 1)))))
+  (wire
+    (pts
+      (xy 74.93 111.76)
+      (xy 74.93 109.22))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "1b1884fb-7b6c-45c5-b02e-ea0d5c29c0df"))
+  (global_label "BUZ_A"
+    (shape bidirectional)
+    (at 74.93 109.22 90)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left))
+    (uuid "cf2919f9-19da-434e-bf9c-e02638b55a8d")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 74.93 109.22 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left) hide)))
+  (wire
+    (pts
+      (xy 74.93 119.38)
+      (xy 74.93 121.92))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "836f8c90-8ac3-4581-a675-f1ac48ad5d4c"))
+  (label "BUZ_P"
+    (at 74.93 121.92 270)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right bottom))
+    (uuid "e46fa570-7acf-46f3-9f3e-cb64b21a9611"))
+  (symbol
+    (lib_id "CopperParts:R")
+    (at 92.71 115.57 0)
+    (unit 1)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (uuid "3971167b-76dd-4bf4-9465-e3deb74634ed")
+    (property "Reference" "R118"
+      (at 94.996 110.49 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left)))
+    (property "Value" "220R"
+      (at 94.996 121.92 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left)))
+    (property "Footprint" "CopperParts:R_0603_1608Metric"
+      (at 92.71 115.57 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" "~"
+      (at 92.71 115.57 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "MPN" "RC0603FR-07220RL"
+      (at 92.71 115.57 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (pin "1"
+      (uuid "4622c1d8-0436-4dba-9d70-890c65bbfec7"))
+    (pin "2"
+      (uuid "2b922f8a-ed24-4a05-967a-d10a1fb92502"))
+    (instances
+      (project "retro-copper-240"
+        (path "/9cecdeee-a156-4927-9ff6-3c0179e58218/6aaf1061-dc80-472e-946e-902c25be0914"
+          (reference "R118")
+          (unit 1)))))
+  (wire
+    (pts
+      (xy 92.71 111.76)
+      (xy 92.71 109.22))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "27313621-891a-466a-b039-88939a05b90e"))
+  (global_label "BUZ_B"
+    (shape bidirectional)
+    (at 92.71 109.22 90)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify left))
+    (uuid "8af0752b-a023-4bf6-a621-838a0d32d05b")
+    (property "Intersheetrefs" "${INTERSHEET_REFS}"
+      (at 92.71 109.22 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left) hide)))
+  (wire
+    (pts
+      (xy 92.71 119.38)
+      (xy 92.71 121.92))
+    (stroke
+      (width 0)
+      (type default))
+    (uuid "ecab711f-0375-4153-8547-cf215b3757d9"))
+  (label "BUZ_N"
+    (at 92.71 121.92 270)
+    (fields_autoplaced)
+    (effects
+      (font
+        (size 1.27 1.27))
+      (justify right bottom))
+    (uuid "132eeb60-a798-4649-b93a-61aff81f0f33"))
+  (symbol
+    (lib_id "CopperParts:MountingHole")
+    (at 33.02 157.48 0)
+    (unit 1)
+    (in_bom no)
+    (on_board yes)
+    (dnp no)
+    (uuid "aa6c2a39-b6c1-4faa-adaf-7fbc299a061d")
+    (property "Reference" "H1"
+      (at 36.83 153.67 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left)))
+    (property "Value" "M2.5"
+      (at 36.83 162.56 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left)))
+    (property "Footprint" "CopperParts:MountingHole_2.7mm_M2.5"
+      (at 33.02 157.48 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" "~"
+      (at 33.02 157.48 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (instances
+      (project "retro-copper-240"
+        (path "/9cecdeee-a156-4927-9ff6-3c0179e58218/6aaf1061-dc80-472e-946e-902c25be0914"
+          (reference "H1")
+          (unit 1)))))
+  (symbol
+    (lib_id "CopperParts:MountingHole")
+    (at 54.61 157.48 0)
+    (unit 1)
+    (in_bom no)
+    (on_board yes)
+    (dnp no)
+    (uuid "fc8192ad-f0e1-43ba-b0ef-4a89ca8db9e3")
+    (property "Reference" "H2"
+      (at 58.42 153.67 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left)))
+    (property "Value" "M2.5"
+      (at 58.42 162.56 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left)))
+    (property "Footprint" "CopperParts:MountingHole_2.7mm_M2.5"
+      (at 54.61 157.48 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" "~"
+      (at 54.61 157.48 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (instances
+      (project "retro-copper-240"
+        (path "/9cecdeee-a156-4927-9ff6-3c0179e58218/6aaf1061-dc80-472e-946e-902c25be0914"
+          (reference "H2")
+          (unit 1)))))
+  (symbol
+    (lib_id "CopperParts:MountingHole")
+    (at 74.93 157.48 0)
+    (unit 1)
+    (in_bom no)
+    (on_board yes)
+    (dnp no)
+    (uuid "a4bd88e4-a79b-46c5-8207-0fd6827707f0")
+    (property "Reference" "H3"
+      (at 78.74 153.67 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left)))
+    (property "Value" "M2.5"
+      (at 78.74 162.56 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left)))
+    (property "Footprint" "CopperParts:MountingHole_2.7mm_M2.5"
+      (at 74.93 157.48 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" "~"
+      (at 74.93 157.48 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (instances
+      (project "retro-copper-240"
+        (path "/9cecdeee-a156-4927-9ff6-3c0179e58218/6aaf1061-dc80-472e-946e-902c25be0914"
+          (reference "H3")
+          (unit 1)))))
+  (symbol
+    (lib_id "CopperParts:MountingHole")
+    (at 96.52 157.48 0)
+    (unit 1)
+    (in_bom no)
+    (on_board yes)
+    (dnp no)
+    (uuid "5b62df49-7665-4f5c-be6f-cabebfd758dc")
+    (property "Reference" "H4"
+      (at 100.33 153.67 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left)))
+    (property "Value" "M2.5"
+      (at 100.33 162.56 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left)))
+    (property "Footprint" "CopperParts:MountingHole_2.7mm_M2.5"
+      (at 96.52 157.48 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (property "Datasheet" "~"
+      (at 96.52 157.48 0)
+      (effects
+        (font
+          (size 1.27 1.27)) hide))
+    (instances
+      (project "retro-copper-240"
+        (path "/9cecdeee-a156-4927-9ff6-3c0179e58218/6aaf1061-dc80-472e-946e-902c25be0914"
+          (reference "H4")
+          (unit 1)))))
+  (text "LEFT, RIGHT, START and the piezo sounder"
+    (at 22.86 22.86 0)
+    (effects
+      (font
+        (size 2.2 2.2) bold)
+      (justify left bottom))
+    (uuid "140dddb4-7358-4201-8c21-807dc8ada2a1")))

@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RETRO COPPER 240</title>
+<meta name="description" content="No chip holds this game. Its 240 bytes are squares of copper on the back of the board.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M0 1h12l4 4v10H0z' fill='%2314191c'/%3E%3Cpath d='M2 7h2v3H2zM5 7h2v3H5zM11 7h2v3h-2zM5 11h2v3H5zM8 11h2v3H8zM2 3h2v3H2zM8 3h2v3H8z' fill='%23d9a441'/%3E%3C/svg%3E">
+<style>
+:root { --wall:#c8d4da; --ink:#13212a; --deep:#0f1518; --gold:#d8a545; --red:#d1301a; }
+* { box-sizing:border-box; }
+html { background:var(--wall); color:var(--ink); font:17px/1.55 system-ui,-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif; -webkit-text-size-adjust:100%; overflow-x:hidden; }
+body { margin:0; }
+main { max-width:1360px; margin:0 auto; padding:18px clamp(12px,3vw,40px) 64px; display:grid; grid-template-columns:minmax(0,1.55fr) minmax(0,1fr); gap:0 clamp(24px,4vw,60px); align-items:start; }
+#cards { display:grid; gap:14px; max-width:calc((100svh - 150px) * 1.13); width:100%; min-width:min(100%,520px); margin:0 auto; }
+.card { position:relative; aspect-ratio:187.325/82.55; filter:drop-shadow(0 8px 12px #13212a55); }
+.card img, .card canvas { position:absolute; inset:0; width:100%; height:100%; display:block; user-select:none; -webkit-user-select:none; }
+#front canvas { mix-blend-mode:screen; pointer-events:none; }
+#game { cursor:pointer; touch-action:manipulation; }
+#game.empty { cursor:default; }
+.key { position:absolute; width:8%; aspect-ratio:1; transform:translate(-50%,-50%); appearance:none; border:0; background:none; border-radius:50%; cursor:pointer; touch-action:none; -webkit-tap-highlight-color:transparent; }
+.key.down { background:#000a; }
+.bar { display:flex; gap:10px; }
+.bar button, #marks button, .file { font:inherit; font-weight:650; color:var(--ink); background:#fff6; border:2px solid var(--ink); border-radius:4px; padding:8px 14px; cursor:pointer; touch-action:none; -webkit-tap-highlight-color:transparent; }
+.bar button { flex:1; font-size:18px; user-select:none; -webkit-user-select:none; }
+.bar button.down, #marks button[aria-pressed=true] { background:var(--ink); color:var(--wall); }
+@media (hover:hover) { .bar button:hover, #marks button:hover, .file:hover { background:var(--ink); color:var(--wall); } }
+button:focus-visible, a:focus-visible, .file:focus-within { outline:3px solid var(--red); outline-offset:2px; }
+#say { min-width:0; }
+.lang { display:flex; justify-content:flex-end; gap:4px; }
+.lang button { font:inherit; font-size:14px; padding:5px 10px; border:0; border-radius:4px; background:none; color:var(--ink); cursor:pointer; }
+.lang button[aria-pressed=true] { background:var(--ink); color:var(--wall); }
+h1 { font-size:clamp(30px,3.3vw,48px); line-height:1.08; letter-spacing:-.018em; margin:16px 0; text-wrap:balance; }
+html[lang=ja] h1 { letter-spacing:0; line-height:1.25; font-size:clamp(27px,2.7vw,38px); }
+p { margin:0 0 12px; max-width:60ch; }
+#now { background:var(--deep); color:#e8e4d6; padding:12px 16px; margin:18px 0; border-radius:4px; font-variant-numeric:tabular-nums; }
+#now b { color:var(--gold); }
+#state { min-height:3.1em; }
+#hex { font:12.5px/1.35 ui-monospace,Menlo,Consolas,monospace; color:#e8e4d6aa; word-break:break-all; margin-top:6px; min-height:9.5em; }
+#hex i { font-style:normal; color:var(--gold); }
+h2 { font-size:19px; margin:24px 0 8px; }
+#marks { display:flex; flex-wrap:wrap; gap:8px; margin:0 0 12px; }
+#marks button { padding:6px 12px; font-size:15.5px; }
+
+.file { display:inline-block; position:relative; overflow:hidden; }
+.file input { position:absolute; inset:0; opacity:0; cursor:pointer; font-size:0; }
+.small { font-size:14.5px; margin-top:22px; }
+kbd { font:14px ui-monospace,Menlo,monospace; border:1px solid var(--ink); border-radius:3px; padding:0 5px; }
+a { color:inherit; }
+.file[hidden] { display:none; }
+body.drop::after { content:''; position:fixed; inset:10px; border:4px dashed var(--red); border-radius:10px; pointer-events:none; }
+@media (max-width:980px) { main { display:block; } #cards { max-width:none; min-width:0; } #say { padding-top:14px; } #hex { min-height:0; } }
+</style>
+</head>
+<body>
+<main>
+  <section id="cards">
+    <div class="card" id="front"><img src="front.webp" alt="The front of the board: 16 by 16 lights, three buttons" draggable="false"><canvas id="lights" aria-hidden="true"></canvas>
+      <button class="key" data-k="1" type="button" tabindex="-1" aria-label="LEFT"></button><button class="key" data-k="4" type="button" tabindex="-1" aria-label="START"></button><button class="key" data-k="2" type="button" tabindex="-1" aria-label="RIGHT"></button></div>
+    <div class="bar"><button data-k="1" type="button" data-t="left"></button><button data-k="4" type="button" data-t="start"></button><button data-k="2" type="button" data-t="right"></button></div>
+    <div class="card" id="back"><canvas id="game" class="empty" role="img" aria-label="The back of the board: 80 columns of copper squares"></canvas></div>
+  </section>
+  <section id="say">
+    <div class="lang" role="group" aria-label="Language"><button type="button" data-lang="en">English</button><button type="button" data-lang="ja">日本語</button></div>
+    <h1 data-t="h1"></h1>
+    <p data-t="lead"></p>
+    <div id="now"><div id="state" aria-live="polite"></div><div id="hex" aria-hidden="true"></div></div>
+    <h2 data-t="knife"></h2>
+    <p data-t="cut"></p>
+    <div id="marks"></div>
+    <h2 data-t="own"></h2>
+    <p data-t="drop"></p>
+    <label class="file"><span data-t="pick"></span><input type="file" id="pick" accept=".gbl,.gbr,.zip,.txt"></label> <button id="again" class="file" type="button" data-t="again" hidden></button>
+    <p class="small" data-t="small"></p>
+  </section>
+</main>
+<script>
+const WASM = '@WASM@', CUTS = @CUTS@, LEDS = @LEDS@, KEYS = @KEYS@, FILE = 'retro-copper-240-GAME.gbl';
+//<gerber>
+@GERBER@
+//</gerber>
+const TOUCH = matchMedia('(pointer:coarse)').matches;
+const T = {
+ en: { h1: 'No chip holds this game. It is in the copper.',
+  lead: `This board has a CHIP-8 interpreter, but no game. The game is the 240 bytes on its back: a gold square is a 1, no square is a 0. The board feels the squares, one after another, and then plays. This page has no game in it either. It reads <a href="${FILE}" download>${FILE}</a>, the file a factory needs to etch the back.`,
+  left: '◀ left', start: 'start', right: 'right ▶',
+  st: { load: 'Gets the file of the back …', none: `No copper yet. Drop <b>${FILE}</b> or the zip with the Gerber files here.`, bad: 'In this file is no card with 80 columns.', read: c => `Reads column <b>${c}</b> of 80.`, ok: '<b>240 bytes read.</b>', play: (s, l) => `Bricks <b>${s}</b>, balls <b>${l}</b>. ${TOUCH ? '◀ and ▶ move, start serves.' : 'Arrow keys move, <kbd>space</kbd> serves.'}`, stop: '<b>This program makes no sense any more.</b> The cut hit an instruction. Mend it, or cut somewhere else.', col: c => `Column <b>${c}</b> cannot be read.` },
+  knife: 'Change it with a knife', cut: 'In the 1980s you typed a POKE to never lose a life. Here you cut the thin neck below one square. Click any square of the back, or one of these:',
+  marks: ['A: never lose', 'B: faster', 'C: small paddle', 'D: small bricks'], mend: 'Mend all',
+  own: 'Try your own copper', drop: 'Change the squares in KiCad, plot the back, and drop the Gerber file on this page. Any CHIP-8 program of 240 bytes runs if it keeps to the upper left 16 × 16 dots.', pick: 'Choose a Gerber file or zip', again: 'Back to the copper of this board',
+  small: 'The idea is from the 1960s: the IBM System/360 Model 30 kept its microcode in plastic cards of the size of a punched card, with metal tabs. A hole from a card punch cut a tab off, and a 1 became a 0. This is a design. It has not been built, and reading the copper was only simulated. An unofficial project by one person, not connected with IBM. MIT License, © 2026 haruka_apps. <a href="https://github.com/harukaappscreate/retro-copper-240">Schematics, code and more</a>' },
+ ja: { h1: 'ゲームは、チップではなく<br>銅の中にあります。',
+  lead: `この基板には CHIP-8 を動かす仕組みがありますが、ゲームは入っていません。ゲームは裏の 240 バイトです。金色の四角があれば 1、なければ 0。基板は四角を 1 つずつ読んで、それから遊べるようになります。このページにもゲームは入っていません。読んでいるのは <a href="${FILE}" download>${FILE}</a>、工場が裏の銅を作るためのファイルです。`,
+  left: '◀ 左', start: 'スタート', right: '右 ▶',
+  st: { load: '裏のファイルを取りに行っています…', none: `まだ銅がありません。<b>${FILE}</b> か、ガーバーの zip をここに落としてください。`, bad: 'このファイルには、80 列のカードがありません。', read: c => `80 列のうち <b>${c}</b> 列目を読んでいます。`, ok: '<b>240 バイト読めました。</b>', play: (s, l) => `ブロック <b>${s}</b>、球 <b>${l}</b>。${TOUCH ? '◀ と ▶ で動かし、スタートで打ち出します。' : '矢印キーで動かし、<kbd>スペース</kbd>で打ち出します。'}`, stop: '<b>プログラムの意味が通らなくなりました。</b>切った所が命令でした。直すか、別の所を切ってください。', col: c => `<b>${c}</b> 列目が読めません。` },
+  knife: '小刀で、ゲームを変える', cut: '1980 年代は、POKE と打って残りの数を減らなくしました。ここでは、四角の下の細い首を切ります。裏の四角を押すか、下から選んでください。',
+  marks: ['A：負けない', 'B：速い', 'C：細いパドル', 'D：細いブロック'], mend: '全部直す',
+  own: '自分の銅で遊ぶ', drop: 'KiCad で四角を変えて、裏の層を書き出し、そのガーバーファイルをこのページに落としてください。左上の 16×16 ドットに収まる 240 バイトの CHIP-8 なら、何でも動きます。', pick: 'ガーバーか zip を選ぶ', again: 'この基板の銅に戻す',
+  small: 'もとの考えは 1960 年代のものです。IBM の System/360 Model 30 は、パンチカードと同じ大きさの、金属の付いたカードに命令を持っていました。穴をあけると金属が切り離されて、1 が 0 になります。この基板は設計だけで、まだ作っていません。銅の読み取りは、シミュレーションで確かめただけです。個人の非公式な作品で、IBM とは関係ありません。MIT License、© 2026 haruka_apps。<a href="https://github.com/harukaappscreate/retro-copper-240">回路図とプログラム</a>' } };
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+let t = T.en, lang = 'en', X, gerber = null, card = null, cut = new Set(), msg = 'load', last = 0, wait = 0, hover = -1;
+const down = new Map(), W0 = 187.325, H0 = 82.55;
+const keep = (k, v) => { try { v === undefined || localStorage.setItem('copper.' + k, v); return localStorage.getItem('copper.' + k); } catch { return null; } };
+
+function words() {
+  document.documentElement.lang = lang; t = T[lang]; $$('[data-t]').forEach(e => e.innerHTML = t[e.dataset.t]);
+  $$('[data-lang]').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === lang)); marks(); said = ''; text();
+}
+const at = ([byte, bit]) => (Math.floor(byte / 80) * 8 + bit) * 80 + byte % 80;
+function marks() {
+  $('#marks').innerHTML = ''; const add = (name, on, f, off) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = name; if (on !== null) b.setAttribute('aria-pressed', on); b.disabled = !!off; b.onclick = f; $('#marks').append(b); };
+  CUTS.forEach((c, i) => add(t.marks[i], cut.has(at(c)), () => knife(at(c)), !card)); add(t.mend, null, () => { cut.clear(); insert(); }, !card);
+}
+
+// ---- the card
+let own = null, note = 0;       // the file of this board; until when a message about a wrong file stays
+function use(textFile) {
+  const g = parseGerber(textFile), c = findCard(g);
+  if (!c) { note = performance.now() + 6000; msg = 'bad'; return; }   // what was there goes on
+  gerber = g; card = c; cut.clear(); note = 0; $('#again').hidden = !own || textFile === own; $('#game').classList.remove('empty'); insert();
+}
+function insert() {            // the program of the board gets the copper, and nothing else
+  marks(); if (!X) return; const m = new Uint8Array(X.memory.buffer, X.card(), 2000); m.fill(0);
+  if (card) { m.set(card.card); cut.forEach(i => m[i] = 0); } X.power(); base = null; still = '';
+}
+function knife(i) { if (!card || !card.card[i] || i >= 1920) return; cut.has(i) ? cut.delete(i) : cut.add(i); insert(); }
+const gc = $('#game').getContext('2d'); let base = null, still = '';
+function copper(col) {
+  const cv = $('#game'), w = Math.round(cv.clientWidth * Math.min(2.5, devicePixelRatio || 1)), h = Math.round(w * H0 / W0), s = w / W0;
+  const k = [w, col, hover, cut.size, !!card].join(); if (k === still) return; still = k;
+  if (!base || base.width !== w) {
+    base = document.createElement('canvas'); base.width = w; base.height = h; const c = base.getContext('2d'); c.scale(s, s);
+    c.beginPath(); c.moveTo(6.35, 0); c.lineTo(W0 - 3, 0); c.arcTo(W0, 0, W0, 3, 3); c.lineTo(W0, H0 - 3); c.arcTo(W0, H0, W0 - 3, H0, 3); c.lineTo(3, H0); c.arcTo(0, H0, 0, H0 - 3, 3); c.lineTo(0, 11); c.closePath(); c.fillStyle = '#14191c'; c.fill(); c.clip();
+    if (card) {                // straight from the file: lines under the varnish, squares in gold
+      const px = x => card.x0 - x + 6.3754, py = y => 75.375 + card.one - y;
+      c.strokeStyle = '#27323a'; c.lineCap = 'round'; for (const l of gerber.line) { c.lineWidth = l.w; c.beginPath(); c.moveTo(px(l.x0), py(l.y0)); c.lineTo(px(l.x1), py(l.y1)); c.stroke(); }
+      for (const f of gerber.flash) { c.fillStyle = f.round ? '#27323a' : '#d8a545'; if (f.round) { c.beginPath(); c.arc(px(f.x), py(f.y), f.w / 2, 0, 7); c.fill(); } else c.fillRect(px(f.x) - f.w / 2, py(f.y) - f.h / 2, f.w, f.h); }
+      c.fillStyle = '#e9e6da'; c.font = '600 1.35px ui-monospace,Menlo,monospace'; c.textAlign = 'center';
+      for (let g = 0; g < 3; g++) for (let i = 0; i < 80; i++) { let v = 0; for (let b = 0; b < 8; b++) v |= card.card[(g * 8 + b) * 80 + i] << (7 - b); c.fillText(v.toString(16).toUpperCase().padStart(2, '0'), 6.3754 + i * card.pitch, 9.45 + 22 * g); }
+      c.textAlign = 'left'; c.font = '700 2.7px system-ui,sans-serif'; c.fillText('RETRO COPPER 240', 13, 4.9); c.font = '500 1.75px system-ui,sans-serif'; c.fillText('1 square = 1 bit, 1 column = 1 byte, highest bit on top', 42, 4.8);
+      CUTS.forEach((q, i) => { const n = at(q), [x, y] = spot(n); c.strokeStyle = '#e9e6da'; c.lineWidth = .18; c.strokeRect(x - .95, y - .28, 1.9, 2.6); });
+    }
+  }
+  gc.clearRect(0, 0, cv.width, cv.height); if (cv.width !== w) { cv.width = w; cv.height = h; } gc.setTransform(1, 0, 0, 1, 0, 0); gc.drawImage(base, 0, 0); gc.scale(s, s); if (!card) return;
+  cut.forEach(i => { const [x, y] = spot(i); gc.fillStyle = '#14191c'; gc.fillRect(x - .75, y - .05, 1.5, 2.2); gc.strokeStyle = '#d8a54588'; gc.lineWidth = .16; gc.strokeRect(x - .62, y + .08, 1.24, 1.6); gc.strokeStyle = '#ff5a3c'; gc.lineWidth = .3; gc.beginPath(); gc.moveTo(x - .85, y + 2.15); gc.lineTo(x + .85, y + 1.85); gc.stroke(); });
+  if (col >= 0 && col < 80) { gc.fillStyle = '#ff5a3c55'; gc.fillRect(6.3754 + (col - .5) * card.pitch, 8, card.pitch, 70); }
+  if (hover >= 0) { const [x, y] = spot(hover); gc.strokeStyle = '#ff5a3c'; gc.lineWidth = .28; gc.strokeRect(x - .85, y - .15, 1.7, 2.15); }
+}
+const spot = i => { const r = Math.floor(i / 80); return [6.3754 + i % 80 * card.pitch, 9.65 + 22 * (r >> 3) + 2.6 * (r & 7)]; };
+function under(e) {
+  if (!card) return -1; const b = $('#game').getBoundingClientRect(), x = (e.clientX - b.left) / b.width * W0, y = (e.clientY - b.top) / b.height * H0; let best = -1, d = 2.4;
+  for (let i = 0; i < 1920; i++) if (card.card[i]) { const [a, c] = spot(i), q = Math.hypot(x - a, y - c - 1); if (q < d) { d = q; best = i; } } return best;
+}
+$('#game').addEventListener('pointermove', e => { hover = e.pointerType === 'mouse' ? under(e) : -1; }); $('#game').addEventListener('pointerleave', () => hover = -1);
+$('#game').addEventListener('click', e => { wake(); const i = under(e); if (i >= 0) knife(i); });
+
+// ---- sound: a square wave, one octave below the sounder of the board
+let ac, osc, vol, tone = 0;
+function wake() { if (!ac) { ac = new (window.AudioContext || window.webkitAudioContext)(); osc = ac.createOscillator(); osc.type = 'square'; vol = ac.createGain(); vol.gain.value = 0; const f = ac.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = 3200; osc.connect(vol).connect(f).connect(ac.destination); osc.start(); } if (ac.state !== 'running') ac.resume(); }
+function sound(v) { if (!ac || v === tone) return; tone = v; const n = ac.currentTime + .01; if (v) { osc.frequency.setValueAtTime(v / 2, n); vol.gain.setValueAtTime(.04, n); } else vol.gain.setValueAtTime(0, n); }
+
+// ---- light
+const cv = $('#lights'), cx = cv.getContext('2d'); let shown = '';
+function lights() {
+  const w = Math.round(cv.clientWidth * Math.min(2.5, devicePixelRatio || 1)), h = Math.round(w * H0 / W0), s = w / W0, l = X && card ? new Uint16Array(X.memory.buffer, X.lights(), 16) : new Uint16Array(16), k = w + l.join();
+  if (k === shown) return; shown = k; if (cv.width !== w) { cv.width = w; cv.height = h; } cx.clearRect(0, 0, w, h); cx.globalCompositeOperation = 'lighter';
+  for (let r = 0; r < 16; r++) for (let c = 0; c < 16; c++) if (l[r] >> (15 - c) & 1) {
+    const x = (LEDS[0] + LEDS[2] * c) * s, y = (LEDS[1] + LEDS[2] * r) * s, q = 3.1 * s, g = cx.createRadialGradient(x, y, 0, x, y, q); g.addColorStop(0, '#fff0e0'); g.addColorStop(.2, '#ff6a45'); g.addColorStop(.36, 'rgba(255,46,18,.62)'); g.addColorStop(1, 'rgba(255,30,10,0)'); cx.fillStyle = g; cx.fillRect(x - q, y - q, 2 * q, 2 * q);
+  }
+}
+let said = '', hexed = '';
+function text() {
+  const s = X && card ? X.stage() : -1, q = t.st; let m;
+  if (s < 0 || performance.now() < note) m = q[msg]; else if (s < 80) m = q.read(s + 1); else if (s === 80) m = q.ok; else if (s === 81) m = q.play(X.register(7), X.register(8)); else if (s === 82) m = q.stop; else m = q.col(s - 99);
+  if (m !== said) { said = m; $('#state').innerHTML = m; }
+  const n = s < 0 ? 0 : s < 80 ? s : 80, b = X && card ? new Uint8Array(X.memory.buffer, X.bytes(), 240) : [], h = n + ':' + [...b].join();
+  if (h !== hexed) { hexed = h; let o = ''; for (let i = 0; i < 240; i++) { const v = i % 80 < n ? b[i].toString(16).toUpperCase().padStart(2, '0') : '--'; o += (cut.size && n === 80 && [...cut].some(j => j % 80 === i % 80 && j / 640 >> 0 === i / 80 >> 0) ? `<i>${v}</i>` : v) + (i % 80 === 79 ? '<br>' : ' '); } $('#hex').innerHTML = o; }
+  return s;
+}
+function frame(now) {
+  wait += Math.min(100, now - last); last = now; let s = -1;
+  if (X && card) for (; wait >= 1000 / 60; wait -= 1000 / 60) { let k = 0; for (const [id, d] of down) { if (d.up && now >= d.until) down.delete(id); else k |= d.k; } X.frame(k); sound(X.tone()); } else wait = 0;
+  s = text(); copper(s); lights(); $$('[data-k]').forEach(b => b.classList.toggle('down', [...down.values()].some(d => d.k & b.dataset.k))); requestAnimationFrame(frame);
+}
+
+// ---- hands
+const press = (id, k) => { wake(); down.set(id, { k, until: performance.now() + 60 }); }, lift = id => { const d = down.get(id); if (d) d.up = true; };
+$$('[data-k]').forEach(b => { const i = [1, 4, 2].indexOf(+b.dataset.k); if (b.className === 'key') { b.style.left = KEYS[i][0] / W0 * 100 + '%'; b.style.top = KEYS[i][1] / H0 * 100 + '%'; }
+  b.addEventListener('pointerdown', e => { e.preventDefault(); press('p' + e.pointerId, +b.dataset.k); }); b.addEventListener('contextmenu', e => e.preventDefault());
+  b.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && !e.repeat) { e.preventDefault(); e.stopPropagation(); press('b', +b.dataset.k); } }); b.addEventListener('keyup', e => { if (e.key === 'Enter' || e.key === ' ') lift('b'); }); });
+const KEY = { ArrowLeft: 1, ArrowRight: 2, ' ': 4, a: 1, d: 2, q: 1, e: 2 };
+addEventListener('keydown', e => { const k = KEY[e.key]; if (!k || e.repeat || e.metaKey || e.ctrlKey || /BUTTON|INPUT|A/.test(document.activeElement.tagName) && e.key === ' ') { if (k && e.repeat) e.preventDefault(); return; } e.preventDefault(); press('k' + e.key, k); });
+addEventListener('keyup', e => lift('k' + e.key)); addEventListener('blur', () => down.clear());
+addEventListener('pointerup', e => lift('p' + e.pointerId)); addEventListener('pointercancel', e => lift('p' + e.pointerId));
+document.addEventListener('visibilitychange', () => sound(0));
+$$('[data-lang]').forEach(b => b.onclick = () => { lang = b.dataset.lang; keep('lang', lang); words(); });
+async function open(f) { if (!f) return; const b = await f.arrayBuffer(); use(new Uint8Array(b)[0] === 0x50 && new Uint8Array(b)[1] === 0x4b ? await fromZip(b) : new TextDecoder().decode(b)); }
+$('#pick').onchange = e => { open(e.target.files[0]); e.target.value = ''; };
+let deep = 0; addEventListener('dragenter', () => { deep++; document.body.classList.add('drop'); }); addEventListener('dragleave', () => { if (--deep <= 0) document.body.classList.remove('drop'); }); addEventListener('dragover', e => e.preventDefault());
+addEventListener('drop', e => { e.preventDefault(); deep = 0; document.body.classList.remove('drop'); wake(); open(e.dataTransfer.files[0]); });
+lang = keep('lang') === 'ja' ? 'ja' : 'en'; words();
+WebAssembly.instantiate(Uint8Array.from(atob(WASM), c => c.charCodeAt(0)), {}).then(m => { X = m.instance.exports; insert(); last = performance.now(); requestAnimationFrame(frame); });
+$('#again').onclick = () => use(own);
+fetch(FILE).then(r => r.ok ? r.text() : Promise.reject()).then(f => { own = f; if (!card) use(f); }).catch(() => { if (!card) { msg = 'none'; text(); } });
+</script>
+</body>
+</html>

@@ -1,0 +1,36 @@
+[package]
+name = "retro-copper-240"
+description = "RETRO COPPER 240: reads a game out of copper and plays it, on an ESP32-S3"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+authors = ["haruka_apps"]
+
+[[bin]]
+name = "retro-copper-240"
+path = "src/main.rs"
+test = false
+bench = false
+
+[dependencies]
+copper = { path = "../software/game" }
+esp-hal = { version = "~1.2.2", features = ["esp32s3", "unstable"] }
+esp-bootloader-esp-idf = { version = "0.6.0", features = ["esp32s3"] }
+
+[features]
+# For the machine that QEMU imitates, and for an ESP32-S3 without this board:
+# copper, lights and buttons are imitated, the picture is text. The imitated
+# copper has a small program of its own, not the game.
+bare = []
+
+[profile.release]
+codegen-units = 1
+debug = 2
+lto = "fat"
+opt-level = 3
+
+[patch.crates-io]
+# Fix split global_asm! in Reset (rustc does not guarantee the order of separate items).
+xtensa-lx-rt = { path = "patches/xtensa-lx-rt" }
+
+[workspace]

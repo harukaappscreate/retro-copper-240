@@ -1,0 +1,464 @@
+(kicad_sch
+  (version 20230121)
+  (generator eeschema)
+  (uuid "9cecdeee-a156-4927-9ff6-3c0179e58218")
+  (paper "A3")
+  (title_block
+    (title "RETRO COPPER 240")
+    (date "2026-12-28")
+    (rev "0.1")
+    (company "haruka_apps")
+    (comment 1 "Retro Board Jam 2026 entry - not built, not tested")
+    (comment 2 "License: MIT (c) 2026 haruka_apps"))
+  (lib_symbols)
+  (sheet
+    (at 35 60)
+    (size 88 32)
+    (fields_autoplaced)
+    (stroke
+      (width 0.3)
+      (type solid))
+    (fill
+      (color 255 236 214 1))
+    (uuid "afd60b62-eb86-4180-8941-9f936769fc6f")
+    (property "Sheetname" "Power"
+      (at 35 59.3 0)
+      (effects
+        (font
+          (size 2 2))
+        (justify left bottom)))
+    (property "Sheetfile" "retro-copper-240-power.kicad_sch"
+      (at 35 92.6 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left top)))
+    (instances
+      (project "retro-copper-240"
+        (path "/9cecdeee-a156-4927-9ff6-3c0179e58218"
+          (page "2")))))
+  (sheet
+    (at 160 60)
+    (size 92 50)
+    (fields_autoplaced)
+    (stroke
+      (width 0.3)
+      (type solid))
+    (fill
+      (color 222 236 255 1))
+    (uuid "44c6267a-fcd4-4b9d-b419-4e2904506350")
+    (property "Sheetname" "MCU"
+      (at 160 59.3 0)
+      (effects
+        (font
+          (size 2 2))
+        (justify left bottom)))
+    (property "Sheetfile" "retro-copper-240-mcu.kicad_sch"
+      (at 160 110.6 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left top)))
+    (instances
+      (project "retro-copper-240"
+        (path "/9cecdeee-a156-4927-9ff6-3c0179e58218"
+          (page "3")))))
+  (sheet
+    (at 160 134)
+    (size 92 50)
+    (fields_autoplaced)
+    (stroke
+      (width 0.3)
+      (type solid))
+    (fill
+      (color 255 232 190 1))
+    (uuid "a1eedf23-cdd2-4d96-a9a6-0be9b440d80f")
+    (property "Sheetname" "Copper"
+      (at 160 133.3 0)
+      (effects
+        (font
+          (size 2 2))
+        (justify left bottom)))
+    (property "Sheetfile" "retro-copper-240-copper.kicad_sch"
+      (at 160 184.6 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left top)))
+    (instances
+      (project "retro-copper-240"
+        (path "/9cecdeee-a156-4927-9ff6-3c0179e58218"
+          (page "4")))))
+  (sheet
+    (at 292 60)
+    (size 88 36)
+    (fields_autoplaced)
+    (stroke
+      (width 0.3)
+      (type solid))
+    (fill
+      (color 255 226 226 1))
+    (uuid "b2db3722-338c-4b9c-83b8-2493cd985768")
+    (property "Sheetname" "Lights left"
+      (at 292 59.3 0)
+      (effects
+        (font
+          (size 2 2))
+        (justify left bottom)))
+    (property "Sheetfile" "retro-copper-240-lights-left.kicad_sch"
+      (at 292 96.6 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left top)))
+    (instances
+      (project "retro-copper-240"
+        (path "/9cecdeee-a156-4927-9ff6-3c0179e58218"
+          (page "5")))))
+  (sheet
+    (at 292 118)
+    (size 88 36)
+    (fields_autoplaced)
+    (stroke
+      (width 0.3)
+      (type solid))
+    (fill
+      (color 255 226 226 1))
+    (uuid "f9997523-a728-4840-8737-91d7d1c5554e")
+    (property "Sheetname" "Lights right"
+      (at 292 117.3 0)
+      (effects
+        (font
+          (size 2 2))
+        (justify left bottom)))
+    (property "Sheetfile" "retro-copper-240-lights-right.kicad_sch"
+      (at 292 154.6 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left top)))
+    (instances
+      (project "retro-copper-240"
+        (path "/9cecdeee-a156-4927-9ff6-3c0179e58218"
+          (page "6")))))
+  (sheet
+    (at 35 118)
+    (size 88 30)
+    (fields_autoplaced)
+    (stroke
+      (width 0.3)
+      (type solid))
+    (fill
+      (color 236 236 236 1))
+    (uuid "6aaf1061-dc80-472e-946e-902c25be0914")
+    (property "Sheetname" "Panel"
+      (at 35 117.3 0)
+      (effects
+        (font
+          (size 2 2))
+        (justify left bottom)))
+    (property "Sheetfile" "retro-copper-240-panel.kicad_sch"
+      (at 35 148.6 0)
+      (effects
+        (font
+          (size 1.27 1.27))
+        (justify left top)))
+    (instances
+      (project "retro-copper-240"
+        (path "/9cecdeee-a156-4927-9ff6-3c0179e58218"
+          (page "7")))))
+  (text "USB-C, 5 V (power and USB of the ESP32-S3)"
+    (at 38 67.5 0)
+    (effects
+      (font
+        (size 1.6 1.6))
+      (justify left bottom))
+    (uuid "561b8efb-8fc7-43b3-87b4-5732a911b823"))
+  (text "ESD, PTC 1.1 A, surge diode"
+    (at 38 72.7 0)
+    (effects
+      (font
+        (size 1.6 1.6))
+      (justify left bottom))
+    (uuid "68879246-1d27-49e6-8237-d4fcb7f5f327"))
+  (text "AP2112K: 3.3 V, up to 600 mA"
+    (at 38 77.9 0)
+    (effects
+      (font
+        (size 1.6 1.6))
+      (justify left bottom))
+    (uuid "e123c9a3-88e5-4adb-afbd-d0e1a5888711"))
+  (text "ESP32-S3-WROOM-1-N16R8"
+    (at 163 67.5 0)
+    (effects
+      (font
+        (size 1.6 1.6))
+      (justify left bottom))
+    (uuid "7218cc9e-218e-4474-8a42-cb63397527fa"))
+  (text "Has a CHIP-8 interpreter, but not the game:"
+    (at 163 72.7 0)
+    (effects
+      (font
+        (size 1.6 1.6))
+      (justify left bottom))
+    (uuid "8482d18f-59aa-4068-89df-d00ee351e802"))
+  (text "it reads the game from the copper"
+    (at 163 77.9 0)
+    (effects
+      (font
+        (size 1.6 1.6))
+      (justify left bottom))
+    (uuid "e08af8f2-2b02-424c-aa79-6d7c03382cd2"))
+  (text "The radio is not used"
+    (at 163 83.1 0)
+    (effects
+      (font
+        (size 1.6 1.6))
+      (justify left bottom))
+    (uuid "f8e7a541-33b1-4668-8395-a487956b6f98"))
+  (text "X1: 24 x 80 squares on the back = 240 bytes"
+    (at 163 141.5 0)
+    (effects
+      (font
+        (size 1.6 1.6))
+      (justify left bottom))
+    (uuid "b43876ce-2b7c-447d-86cb-b379e2aab633"))
+  (text "3 x 74HC595 drive the rows, one at a time"
+    (at 163 146.7 0)
+    (effects
+      (font
+        (size 1.6 1.6))
+      (justify left bottom))
+    (uuid "bc7b0065-fa0c-44e3-820d-46106a74e570"))
+  (text "5 x CD74HC4067 pick one of 80 columns"
+    (at 163 151.9 0)
+    (effects
+      (font
+        (size 1.6 1.6))
+      (justify left bottom))
+    (uuid "493baa34-09b9-4c5c-9b8a-3fce6895c1a2"))
+  (text "TLV9062: charge amplifier, 10 pF"
+    (at 163 157.1 0)
+    (effects
+      (font
+        (size 1.6 1.6))
+      (justify left bottom))
+    (uuid "61ff24ef-e8b2-40be-b718-da07787eecf3"))
+  (text "IS31FL3733 (I2C 0x50)"
+    (at 295 67.5 0)
+    (effects
+      (font
+        (size 1.6 1.6))
+      (justify left bottom))
+    (uuid "81c6d1c9-aa21-4bf6-946a-c9f421314057"))
+  (text "8 x 16 red LEDs"
+    (at 295 72.7 0)
+    (effects
+      (font
+        (size 1.6 1.6))
+      (justify left bottom))
+    (uuid "1b381334-b1dc-4b95-b307-41c0432aa417"))
+  (text "IS31FL3733 (I2C 0x51)"
+    (at 295 125.5 0)
+    (effects
+      (font
+        (size 1.6 1.6))
+      (justify left bottom))
+    (uuid "b2486465-32a5-43cf-8b49-4f5541ae0352"))
+  (text "8 x 16 red LEDs"
+    (at 295 130.7 0)
+    (effects
+      (font
+        (size 1.6 1.6))
+      (justify left bottom))
+    (uuid "69baddd2-d9ba-4ed5-8ec3-b0c224adb923"))
+  (text "LEFT, RIGHT, START"
+    (at 38 125.5 0)
+    (effects
+      (font
+        (size 1.6 1.6))
+      (justify left bottom))
+    (uuid "2422454f-acd6-4561-9bdb-f913d52a7fc3"))
+  (text "CPT-9019S piezo sounder on two GPIOs"
+    (at 38 130.7 0)
+    (effects
+      (font
+        (size 1.6 1.6))
+      (justify left bottom))
+    (uuid "c1cbb7b8-f6e7-4f1e-a3ea-358f41f32831"))
+  (polyline
+    (pts
+      (xy 123 72)
+      (xy 160 72))
+    (stroke
+      (width 0.4)
+      (type default))
+    (uuid "5c27a59e-a4a0-49cc-a608-88721fbb44b7"))
+  (polyline
+    (pts
+      (xy 157.7489 73.0874)
+      (xy 160 72)
+      (xy 157.7489 70.9126))
+    (stroke
+      (width 0.4)
+      (type default))
+    (uuid "7146ba19-0b89-4339-b619-359b6f25aeab"))
+  (text "3V3, 5V0, USB"
+    (at 126 69 0)
+    (effects
+      (font
+        (size 1.6 1.6))
+      (justify left bottom))
+    (uuid "6a008a81-507c-4f10-af8c-82603d165deb"))
+  (polyline
+    (pts
+      (xy 123 130)
+      (xy 160 102))
+    (stroke
+      (width 0.4)
+      (type default))
+    (uuid "0bd57cf8-44a1-43b0-82d1-dbcfb0d6a936"))
+  (polyline
+    (pts
+      (xy 158.8611 104.2255)
+      (xy 160 102)
+      (xy 157.5488 102.4913))
+    (stroke
+      (width 0.4)
+      (type default))
+    (uuid "12ded999-a291-4f87-964e-19a302cc8d27"))
+  (polyline
+    (pts
+      (xy 124.1389 127.7745)
+      (xy 123 130)
+      (xy 125.4512 129.5087))
+    (stroke
+      (width 0.4)
+      (type default))
+    (uuid "de15f08f-e1e6-4ec8-97f9-4cab085face5"))
+  (text "buttons, sound"
+    (at 124 108 0)
+    (effects
+      (font
+        (size 1.6 1.6))
+      (justify left bottom))
+    (uuid "02479456-44f3-4b89-964d-6a1a6e48f152"))
+  (polyline
+    (pts
+      (xy 206 110)
+      (xy 206 134))
+    (stroke
+      (width 0.4)
+      (type default))
+    (uuid "825c4ca2-ea7a-40fd-aec9-5babdb2c04d1"))
+  (polyline
+    (pts
+      (xy 204.9126 131.7489)
+      (xy 206 134)
+      (xy 207.0874 131.7489))
+    (stroke
+      (width 0.4)
+      (type default))
+    (uuid "3ae089c3-2e3a-47ab-8277-0670205c7220"))
+  (polyline
+    (pts
+      (xy 207.0874 112.2511)
+      (xy 206 110)
+      (xy 204.9126 112.2511))
+    (stroke
+      (width 0.4)
+      (type default))
+    (uuid "ef0dfceb-8588-4358-8661-3b7d330cde5d"))
+  (text "rows, column number, READ (0 to 3.3 V)"
+    (at 208 124 0)
+    (effects
+      (font
+        (size 1.6 1.6))
+      (justify left bottom))
+    (uuid "9e85caad-edcd-41c0-93bb-2dfede4a60c2"))
+  (polyline
+    (pts
+      (xy 252 74)
+      (xy 292 74))
+    (stroke
+      (width 0.4)
+      (type default))
+    (uuid "ee6da023-d032-4267-95bb-205f173f056d"))
+  (polyline
+    (pts
+      (xy 289.7489 75.0874)
+      (xy 292 74)
+      (xy 289.7489 72.9126))
+    (stroke
+      (width 0.4)
+      (type default))
+    (uuid "368032f4-a8bb-4e12-86c6-b5819a3599cc"))
+  (text "I2C"
+    (at 268 72 0)
+    (effects
+      (font
+        (size 1.6 1.6))
+      (justify left bottom))
+    (uuid "fe2d32ad-1c97-4e12-953c-a0261002801f"))
+  (polyline
+    (pts
+      (xy 252 100)
+      (xy 292 132))
+    (stroke
+      (width 0.4)
+      (type default))
+    (uuid "a9244523-b436-4693-a626-7b1181483676"))
+  (polyline
+    (pts
+      (xy 289.5629 131.4429)
+      (xy 292 132)
+      (xy 290.9215 129.7446))
+    (stroke
+      (width 0.4)
+      (type default))
+    (uuid "bb2cf624-6349-4ff6-818a-afc6d62664c1"))
+  (text "I2C"
+    (at 275 112 0)
+    (effects
+      (font
+        (size 1.6 1.6))
+      (justify left bottom))
+    (uuid "daf2407a-c675-44fd-97fe-8ed8faeae3b7"))
+  (text "RETRO COPPER 240"
+    (at 35 30 0)
+    (effects
+      (font
+        (size 4 4) bold)
+      (justify left bottom))
+    (uuid "bed02ee6-ab6a-4036-a5c5-5abad05d62ec"))
+  (text "A game without a ROM chip: its 240 bytes are squares of copper on the back of the board.  (rev 0.1, 2026-12-28)"
+    (at 35 37 0)
+    (effects
+      (font
+        (size 2 2))
+      (justify left bottom))
+    (uuid "57389b97-31cd-4593-bf5b-f635ee10bdaf"))
+  (text "Not built, not tested. The amplifier was only simulated (tools/simulate.py). No warranty."
+    (at 35 205 0)
+    (effects
+      (font
+        (size 1.6 1.6))
+      (justify left bottom))
+    (uuid "5f1d768a-b8ca-4e87-9442-5a2526284e20"))
+  (text "A square of X1 is a capacitor of 0.5 pF between its row (back) and its column (inner layer 2). No square: 0.06 pF."
+    (at 35 210.5 0)
+    (effects
+      (font
+        (size 1.6 1.6))
+      (justify left bottom))
+    (uuid "59f9d32a-202c-4256-9b1e-a31931afb2de"))
+  (text "X1 is made from game/bricks.bin. It is the only place on this board where the game is."
+    (at 35 216 0)
+    (effects
+      (font
+        (size 1.6 1.6))
+      (justify left bottom))
+    (uuid "657596f2-4b59-4181-b522-c74acccb03a4"))
+  (sheet_instances
+    (path "/"
+      (page "1"))))

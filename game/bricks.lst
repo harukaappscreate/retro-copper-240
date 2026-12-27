@@ -1,0 +1,150 @@
+                  ; RETRO COPPER 240: a wall of 16 bricks, in CHIP-8.
+                  ; It uses only the upper left 16 x 16 dots of the 64 x 32, because the board has 16 x 16 lights.
+                  ; Keys 4 and 6 move, any key serves. Copyright (c) 2026 haruka_apps. MIT License.
+                  
+                  x     = v0            ; the ball
+                  y     = v1
+                  dx    = v2
+                  dy    = v3
+                  px    = v4            ; the paddle, left end
+                  t     = v5
+                  n     = v6            ; bricks hit in this wall
+                  score = v7
+                  lives = v8
+                  wait  = v9            ; 60ths of a second for one step of the paddle
+                  turn  = vd            ; the ball moves every second time
+                  k     = va
+                  u     = vb
+                  row   = vc            ; always 15, the row of the paddle
+                  
+200  6C 0F        start: ld row, 15
+202  64 06               ld px, 6
+204  67 00               ld score, 0
+206  69 03        speed: ld wait, 3
+208  68 03        balls: ld lives, 3
+                  
+20A  00 E0        wall:  cls
+20C  A2 ED               ld i, brick
+20E  66 00               ld n, 0
+210  6B 01               ld u, 1              ; 4 rows at y = 1, 3, 5, 7
+212  65 00        line:  ld t, 0
+214  D5 B1        one:   drw t, u, 1
+216  75 04               add t, 4
+218  35 10               se t, 16
+21A  12 14               jp one
+21C  7B 02               add u, 2
+21E  3B 09               se u, 9
+220  12 12               jp line
+                  
+222  22 E0               call paddle          ; draw the paddle
+224  C0 03        serve: rnd x, 3             ; the ball stands somewhere on the paddle
+226  80 44               add x, px
+228  61 0E               ld y, 14
+22A  22 E6               call ball
+22C  F8 29               ld i, font lives     ; how many balls are left (u is still 9)
+22E  65 06               ld t, 6
+230  D5 B5               drw t, u, 5
+232  FA 0A               ld k, key            ; wait for a key
+234  D5 B5               drw t, u, 5
+                  
+236  F9 15        loop:  ld delay, wait
+238  22 E0               call paddle          ; take the paddle away
+23A  6A 04               ld k, 4
+23C  EA A1               sknp k
+23E  74 FF               add px, 255
+240  6A 06               ld k, 6
+242  EA A1               sknp k
+244  74 01               add px, 1
+246  44 FF               sne px, 255          ; not over the edge
+248  64 00               ld px, 0
+24A  44 0D               sne px, 13
+24C  64 0C               ld px, 12
+24E  22 E0               call paddle
+250  7D 80               add turn, 128
+252  3D 00               se turn, 0
+254  12 AE               jp same
+                  
+256  22 E6               call ball            ; take the ball away
+258  41 00               sne y, 0
+25A  63 01               ld dy, 1
+25C  31 0E               se y, 14
+25E  12 7A               jp fly
+260  85 00               ld t, x              ; one row above the paddle: is it there?
+262  85 45               sub t, px
+264  6A FC               ld k, 252
+266  8A 52               and k, t             ; 0 if t is 0 to 3
+268  3A 00               se k, 0
+26A  12 7A               jp fly
+26C  63 FF               ld dy, 255
+26E  F5 18               ld sound, t
+270  62 01               ld dx, 1             ; the right half sends it to the right
+272  6A 02               ld k, 2
+274  8A 52               and k, t
+276  4A 00               sne k, 0
+278  62 FF               ld dx, 255
+27A  40 00        fly:   sne x, 0
+27C  62 01               ld dx, 1
+27E  40 0F               sne x, 15
+280  62 FF               ld dx, 255
+282  80 24               add x, dx
+284  81 34               add y, dy
+286  41 0F               sne y, 15
+288  12 BC               jp miss
+28A  22 E6               call ball
+28C  4F 00               sne vf, 0
+28E  12 AE               jp same
+290  22 E6               call ball            ; it met a brick: put the dot back,
+292  65 0C               ld t, 12
+294  85 02               and t, x
+296  A2 ED               ld i, brick
+298  D5 11               drw t, y, 1          ; take the brick away,
+29A  22 E6               call ball
+29C  65 FF               ld t, 255            ; turn round
+29E  83 53               xor dy, t
+2A0  73 01               add dy, 1
+2A2  77 01               add score, 1
+2A4  65 03               ld t, 3
+2A6  F5 18               ld sound, t
+2A8  76 01               add n, 1
+2AA  46 10               sne n, 16
+2AC  12 B6               jp next
+2AE  F5 07        same:  ld t, delay
+2B0  35 00               se t, 0
+2B2  12 AE               jp same
+2B4  12 36               jp loop
+                  
+2B6  39 02        next:  se wait, 2           ; all gone: a new wall, a little faster
+2B8  79 FF               add wait, 255
+2BA  12 0A               jp wall
+                  
+2BC  65 14        miss:  ld t, 20
+2BE  F5 18               ld sound, t
+2C0  78 FF               add lives, 255
+2C2  38 00               se lives, 0
+2C4  12 24               jp serve
+                  
+2C6  00 E0               cls                  ; the end: the score
+2C8  A2 EF               ld i, digits
+2CA  F7 33               bcd score
+2CC  F2 65               load v2
+2CE  6B 06               ld u, 6
+2D0  65 03               ld t, 3
+2D2  F1 29               ld i, font v1
+2D4  D5 B5               drw t, u, 5
+2D6  65 09               ld t, 9
+2D8  F2 29               ld i, font v2
+2DA  D5 B5               drw t, u, 5
+2DC  F5 0A               ld t, key
+2DE  12 00               jp start
+                  
+2E0  A2 EC        paddle: ld i, bat
+2E2  D4 C1               drw px, row, 1
+2E4  00 EE               ret
+2E6  A2 EE        ball:  ld i, dot
+2E8  D0 11               drw x, y, 1
+2EA  00 EE               ret
+                  
+2EC  F0           bat:   byte 0b11110000
+2ED  E0           brick: byte 0b11100000
+2EE  80           dot:   byte 0b10000000
+                  digits:
